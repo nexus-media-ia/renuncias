@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Renúncias</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,sans-serif;background:#0f1b2d;color:#f3efe6;padding-bottom:40px}
+header{padding:28px 20px 16px;text-align:center}
+h1{margin:0;font-size:26px}
+header p{margin:6px 0 14px;opacity:.75;font-size:14px}
+.bar{height:10px;background:#24344f;border-radius:6px;overflow:hidden}
+.bar div{height:100%;width:0;background:#e8b84a;transition:width .3s}
+#cnt{font-size:13px;margin-top:6px;opacity:.8}
+ul{list-style:none;margin:0;padding:0 14px}
+li{background:#18283f;border-radius:14px;margin:10px 0;padding:14px;display:flex;gap:12px;align-items:flex-start}
+li.done{opacity:.55}
+li.done b{text-decoration:line-through}
+input{width:26px;height:26px;accent-color:#e8b84a;flex:none;margin-top:2px}
+b{display:block;font-size:16px}
+small{display:block;margin-top:4px;color:#e8b84a;font-size:13px}
+em{display:block;margin-top:4px;font-size:13px;opacity:.8;font-style:normal}
+button{display:block;margin:18px auto;background:none;border:1px solid #e8b84a;color:#e8b84a;padding:10px 20px;border-radius:20px;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<h1>✝️ Minhas Renúncias</h1>
+<p>"Se alguém quer vir após mim, renuncie a si mesmo" — Mt 16:24</p>
+<div class="bar"><div id="p"></div></div>
+<div id="cnt"></div>
+</header>
+<ul id="l"></ul>
+<button onclick="reset()">Limpar lista</button>
+<script>
+const items=[
+["Preguiça","Rm 12:11","Não sejais negligentes no zelo; sede fervorosos no espírito."],
+["Amizades más","1Co 15:33","As más companhias corrompem os bons costumes."],
+["Músicas mundanas","Fp 4:8","Pense em tudo o que é puro, amável e de boa fama."],
+["Desejos carnais","Gl 5:16","Andai no Espírito e não satisfareis os desejos da carne."],
+["Fofoca","Ef 4:29","Nenhuma palavra torpe saia da vossa boca."],
+["Timidez","2Tm 1:7","Deus não nos deu espírito de covardia, mas de poder."],
+["Julgar","Mt 7:1","Não julgueis, para que não sejais julgados."],
+["Orgulho","Tg 4:6","Deus resiste aos soberbos e dá graça aos humildes."],
+["Xingamentos","Cl 3:8","Abandonai a ira, a maledicência e as palavras torpes."],
+["Amar os bens materiais","Mt 6:21","Onde estiver o vosso tesouro, aí estará o vosso coração."],
+["Buscar aprovação","Gl 1:10","Procuro agradar a homens? Não seria servo de Cristo."],
+["Reconhecer que errou","Pv 28:13","Quem confessa e deixa seus pecados alcançará misericórdia."],
+["Mentiras","Ef 4:25","Deixai a mentira e falai a verdade."],
+["Não liberar perdão","Cl 3:13","Perdoai como o Senhor vos perdoou."],
+["Pensamentos intrusivos","2Co 10:5","Levamos cativo todo pensamento à obediência de Cristo."],
+["Filmes, séries e livros que não convêm","Sl 101:3","Não porei coisa má diante dos meus olhos."],
+["Desrespeitar familiares","Ef 6:2","Honra teu pai e tua mãe."],
+["Idolatria","1Jo 5:21","Filhinhos, guardai-vos dos ídolos."],
+["Lugares que não convêm aos meus princípios","Sl 1:1","Bem-aventurado o que não anda no conselho dos ímpios."]
+];
+const l=document.getElementById('l');
+let s=JSON.parse(localStorage.getItem('ren2')||'[]');
+items.forEach((t,i)=>{const e=document.createElement('li');
+e.innerHTML=`<input type="checkbox"><div><b>${t[0]}</b><small>${t[1]}</small><em>${t[2]}</em></div>`;
+const c=e.querySelector('input');c.checked=!!s[i];
+c.onchange=()=>{s[i]=c.checked;localStorage.setItem('ren2',JSON.stringify(s));u()};
+e._c=c;l.appendChild(e)});
+function u(){let n=0;[...l.children].forEach(e=>{e.classList.toggle('done',e._c.checked);if(e._c.checked)n++});
+p.style.width=n/items.length*100+'%';cnt.textContent=n+' de '+items.length+' renunciados'}
+function reset(){if(confirm('Limpar tudo?')){s=[];localStorage.removeItem('ren2');[...l.children].forEach(e=>e._c.checked=false);u()}}
+u();
+</script>
+</body>
+</html>
