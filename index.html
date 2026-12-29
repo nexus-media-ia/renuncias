@@ -10,73 +10,503 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Renúncias</title>
+<title>Minhas Renúncias</title>
 <style>
+:root{
+  --bg:#0f1b2d;--card:#18283f;--card2:#1f324d;--gold:#e8b84a;--text:#f3efe6;--muted:#a9b6c8;--border:#293c59;
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:system-ui,sans-serif;background:#0f1b2d;color:#f3efe6;padding:env(safe-area-inset-top) 0 calc(40px + env(safe-area-inset-bottom))}
-header{padding:28px 20px 16px;text-align:center}
-#install-btn{display:none;margin:0 auto 14px;background:#e8b84a;color:#0f1b2d;border:none;font-weight:700;padding:10px 18px;border-radius:20px;font-size:14px;cursor:pointer}
-#ios-tip{display:none;margin:0 14px 12px;padding:10px 14px;background:#18283f;border:1px solid #e8b84a55;border-radius:12px;font-size:13px;line-height:1.4;text-align:center}
-h1{margin:0;font-size:26px}
-header p{margin:6px 0 14px;opacity:.75;font-size:14px}
-.bar{height:10px;background:#24344f;border-radius:6px;overflow:hidden}
-.bar div{height:100%;width:0;background:#e8b84a;transition:width .3s}
-#cnt{font-size:13px;margin-top:6px;opacity:.8}
-ul{list-style:none;margin:0;padding:0 14px}
-li{background:#18283f;border-radius:14px;margin:10px 0;padding:14px;display:flex;gap:12px;align-items:flex-start}
-li.done{opacity:.55}
-li.done b{text-decoration:line-through}
-input{width:26px;height:26px;accent-color:#e8b84a;flex:none;margin-top:2px}
-b{display:block;font-size:16px}
-small{display:block;margin-top:4px;color:#e8b84a;font-size:13px}
-em{display:block;margin-top:4px;font-size:13px;opacity:.8;font-style:normal}
-button{display:block;margin:18px auto;background:none;border:1px solid #e8b84a;color:#e8b84a;padding:10px 20px;border-radius:20px;font-size:14px}
+body{
+  margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);
+  padding:env(safe-area-inset-top) 0 calc(84px + env(safe-area-inset-bottom));
+  line-height:1.45;
+}
+header{padding:22px 18px 14px;text-align:center}
+h1{margin:0;font-size:24px;letter-spacing:-.2px}
+header p{margin:6px 0 12px;color:var(--muted);font-size:13.5px}
+#install-btn{
+  display:none;margin:0 auto 12px;background:var(--gold);color:var(--bg);border:none;
+  font-weight:700;padding:10px 18px;border-radius:20px;font-size:14px;cursor:pointer
+}
+#ios-tip{
+  display:none;margin:0 14px 12px;padding:10px 14px;background:var(--card);
+  border:1px solid #e8b84a55;border-radius:12px;font-size:13px;text-align:center
+}
+.bar{height:9px;background:#24344f;border-radius:6px;overflow:hidden}
+.bar div{height:100%;width:0;background:var(--gold);transition:width .3s}
+.cnt{font-size:13px;margin-top:6px;color:var(--muted)}
+
+.view{display:none;padding:0 14px}
+.view.active{display:block}
+
+.card{background:var(--card);border-radius:14px;padding:14px;margin:10px 0;border:1px solid var(--border)}
+ul{list-style:none;margin:0;padding:0}
+li.item{
+  background:var(--card);border-radius:14px;margin:10px 0;padding:14px;
+  display:flex;gap:12px;align-items:flex-start;border:1px solid var(--border)
+}
+li.item.done{opacity:.55}
+li.item.done b{text-decoration:line-through}
+li.item input[type=checkbox]{width:24px;height:24px;accent-color:var(--gold);flex:none;margin-top:2px}
+.item-body{flex:1;min-width:0}
+.item-body b{display:block;font-size:15.5px}
+.item-body small{display:block;margin-top:4px;color:var(--gold);font-size:12.5px;font-weight:600}
+.item-body em{display:block;margin-top:4px;font-size:13px;color:var(--muted);font-style:normal}
+.del-btn{
+  background:none;border:none;color:#e57373;font-size:18px;padding:0 4px;cursor:pointer;line-height:1
+}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  background:var(--gold);color:var(--bg);border:none;font-weight:700;
+  padding:11px 18px;border-radius:22px;font-size:14px;cursor:pointer;width:100%
+}
+.btn-outline{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  background:none;border:1px solid var(--gold);color:var(--gold);font-weight:600;
+  padding:10px 18px;border-radius:22px;font-size:14px;cursor:pointer
+}
+.row-btns{display:flex;gap:8px;margin:12px 0}
+.row-btns>*{flex:1}
+
+input[type=text],textarea,select{
+  width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);
+  border-radius:10px;padding:10px 12px;font-size:14px;font-family:inherit;margin-top:8px
+}
+textarea{min-height:86px;resize:vertical}
+
+.pills{display:flex;gap:7px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{
+  flex:none;background:var(--card);color:var(--muted);border:1px solid var(--border);
+  border-radius:18px;padding:7px 13px;font-size:12.5px;cursor:pointer;font-weight:600
+}
+.pill.active{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+
+details.qa{background:var(--card);border:1px solid var(--border);border-radius:14px;margin:10px 0;padding:13px 14px}
+details.qa summary{font-weight:600;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::after{content:"+";color:var(--gold);font-size:20px;font-weight:700;flex:none}
+details.qa[open] summary::after{content:"−"}
+details.qa .ans{margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:14px;color:var(--text)}
+details.qa .ref{display:inline-block;margin-top:8px;color:var(--gold);font-size:12.5px;font-weight:600}
+
+.verse-box{
+  background:linear-gradient(145deg,#1b2e4a,#142236);
+  border:1px solid #e8b84a55;border-radius:16px;padding:18px;margin:10px 0;text-align:center
+}
+.verse-box .tag{font-size:11.5px;text-transform:uppercase;letter-spacing:1px;color:var(--gold);font-weight:700}
+.verse-box blockquote{margin:10px 0;font-size:16.5px;font-weight:500}
+.verse-box cite{font-style:normal;color:var(--gold);font-size:13.5px;font-weight:700}
+
+.step-card{display:flex;gap:12px;align-items:flex-start}
+.step-num{
+  width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--bg);
+  font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;font-size:14px
+}
+.section-title{font-size:17px;margin:16px 0 8px;color:var(--gold);display:flex;align-items:center;gap:6px}
+
+nav.tabs{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#122035f2;backdrop-filter:blur(10px);
+  border-top:1px solid var(--border);
+  display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  z-index:50
+}
+nav.tabs button{
+  flex:1;background:none;border:none;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  font-size:11px;font-weight:600;padding:4px 2px;cursor:pointer
+}
+nav.tabs button span.ico{font-size:19px;line-height:1.1}
+nav.tabs button.active{color:var(--gold)}
 </style>
 </head>
 <body>
+
 <header>
-<h1>✝️ Minhas Renúncias</h1>
-<p>"Se alguém quer vir após mim, renuncie a si mesmo" — Mt 16:24</p>
-<button id="install-btn">📲 Instalar App no Celular</button>
-<div class="bar"><div id="p"></div></div>
-<div id="cnt"></div>
+  <h1>✝️ Minhas Renúncias</h1>
+  <p>"Se alguém quer vir após mim, renuncie a si mesmo" — Mt 16:24</p>
+  <button id="install-btn">📲 Instalar App no Celular</button>
+  <div id="ios-tip">Para instalar no iPhone: toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</div>
 </header>
-<div id="ios-tip">Para instalar no iPhone: toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</div>
-<ul id="l"></ul>
-<button onclick="reset()">Limpar lista</button>
+
+<!-- ABA 1: RENÚNCIAS -->
+<section id="tab-renuncias" class="view active">
+  <div class="card">
+    <div class="bar"><div id="p"></div></div>
+    <div class="cnt" id="cnt"></div>
+  </div>
+
+  <ul id="l"></ul>
+
+  <div class="card" id="add-box">
+    <b style="font-size:15px">➕ Adicionar minha própria renúncia</b>
+    <input type="text" id="new-title" placeholder="Ex: Comparação nas redes sociais">
+    <input type="text" id="new-ref" placeholder="Versículo (opcional, ex: Gl 6:4)">
+    <input type="text" id="new-note" placeholder="Lembrete ou propósito (opcional)">
+    <button class="btn" style="margin-top:10px" onclick="addCustom()">Adicionar à lista</button>
+  </div>
+
+  <div class="card">
+    <b style="font-size:15px">📝 Minhas anotações e orações</b>
+    <textarea id="personal-notes" placeholder="Escreva aqui lutas, vitórias, pedidos de oração ou o que Deus falou com você..."></textarea>
+    <div class="cnt" id="note-status" style="text-align:right">Salvo no aparelho</div>
+  </div>
+
+  <div style="text-align:center;margin:16px 0">
+    <button class="btn-outline" onclick="resetList()">Limpar marcações</button>
+  </div>
+</section>
+
+<!-- ABA 2: PERGUNTAS BÍBLICAS -->
+<section id="tab-perguntas" class="view">
+  <input type="text" id="qa-search" placeholder="🔎 Buscar dúvida (ex: perdão, música, queda...)" oninput="renderQA()">
+  <div class="pills" id="qa-cats"></div>
+  <div id="qa-list"></div>
+</section>
+
+<!-- ABA 3: 21 DIAS -->
+<section id="tab-dias" class="view">
+  <div class="card">
+    <b style="font-size:15px">🔥 Desafio de 21 Dias de Renúncia &amp; Leitura</b>
+    <p style="margin:6px 0 10px;font-size:13px;color:var(--muted)">Um passo prático por dia para fortalecer seu espírito e criar novos hábitos.</p>
+    <div class="bar"><div id="p21"></div></div>
+    <div class="cnt" id="cnt21"></div>
+  </div>
+  <ul id="l21"></ul>
+</section>
+
+<!-- ABA 4: HOJE (VERSÍCULO + ORAÇÃO + COMPARTILHAR) -->
+<section id="tab-hoje" class="view">
+  <div class="verse-box">
+    <div class="tag">🕊️ Versículo do Dia</div>
+    <blockquote id="v-text"></blockquote>
+    <cite id="v-ref"></cite>
+    <div class="row-btns" style="margin-top:14px;margin-bottom:0">
+      <button class="btn-outline" onclick="nextVerse()">Outro versículo</button>
+      <button class="btn" onclick="shareVerse()">📲 Enviar no WhatsApp</button>
+    </div>
+  </div>
+
+  <div class="section-title">🙏 Oração Guiada</div>
+  <div class="pills" id="prayer-tabs"></div>
+  <div class="card">
+    <b id="prayer-title" style="font-size:16px;color:var(--gold)"></b>
+    <p id="prayer-body" style="margin:10px 0 0;font-size:14.5px;white-space:pre-line"></p>
+  </div>
+
+  <div class="card" style="text-align:center">
+    <b style="font-size:15px">📣 Espalhe o Evangelho</b>
+    <p style="margin:6px 0 12px;font-size:13px;color:var(--muted)">Compartilhe este app com um amigo, grupo de jovens ou célula.</p>
+    <button class="btn" onclick="shareApp()">Compartilhar App</button>
+  </div>
+</section>
+
+<!-- ABA 5: EVANGELHO -->
+<section id="tab-evangelho" class="view">
+  <div class="verse-box">
+    <div class="tag">❤️ Boas Novas</div>
+    <blockquote>Você não foi criado para viver preso ao pecado ou à culpa. Jesus oferece perdão e vida nova hoje.</blockquote>
+  </div>
+
+  <div class="card step-card">
+    <div class="step-num">1</div>
+    <div>
+      <b>Deus te ama e tem um propósito</b>
+      <p style="margin:4px 0;font-size:13.5px;color:var(--muted)">"Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna."</p>
+      <small style="color:var(--gold);font-weight:600">João 3:16</small>
+    </div>
+  </div>
+
+  <div class="card step-card">
+    <div class="step-num">2</div>
+    <div>
+      <b>O pecado nos afastou de Deus</b>
+      <p style="margin:4px 0;font-size:13.5px;color:var(--muted)">Todos nós erramos e, por nossas próprias forças, não conseguimos alcançar a santidade de Deus.</p>
+      <small style="color:var(--gold);font-weight:600">Romanos 3:23 e 6:23</small>
+    </div>
+  </div>
+
+  <div class="card step-card">
+    <div class="step-num">3</div>
+    <div>
+      <b>Jesus pagou o preço na cruz</b>
+      <p style="margin:4px 0;font-size:13.5px;color:var(--muted)">Ele morreu no nosso lugar e ressuscitou ao terceiro dia. Só Ele é o caminho de volta para o Pai.</p>
+      <small style="color:var(--gold);font-weight:600">Romanos 5:8 e João 14:6</small>
+    </div>
+  </div>
+
+  <div class="card step-card">
+    <div class="step-num">4</div>
+    <div>
+      <b>Arrependimento e fé</b>
+      <p style="margin:4px 0;font-size:13.5px;color:var(--muted)">"Se com a tua boca confessares ao Senhor Jesus, e em teu coração creres que Deus o ressuscitou dentre os mortos, serás salvo."</p>
+      <small style="color:var(--gold);font-weight:600">Romanos 10:9</small>
+    </div>
+  </div>
+
+  <div class="card">
+    <b style="color:var(--gold);font-size:15px">🙏 Oração de entrega (faça com sinceridade):</b>
+    <p style="margin:8px 0 12px;font-size:14px">"Senhor Jesus, eu reconheço que sou pecador e preciso de Ti. Creio que morreste na cruz pelos meus pecados e ressuscitaste. Eu me arrependo, renuncio à minha vida antiga e Te recebo hoje como meu único Salvador e Senhor. Muda o meu coração e ensina-me a caminhar Contigo. Amém."</p>
+    <button class="btn" onclick="shareGospel()">📲 Enviar esta mensagem a alguém</button>
+  </div>
+</section>
+
+<nav class="tabs">
+  <button class="active" onclick="go('renuncias',this)"><span class="ico">✝️</span>Renúncias</button>
+  <button onclick="go('perguntas',this)"><span class="ico">📖</span>Perguntas</button>
+  <button onclick="go('dias',this)"><span class="ico">🔥</span>21 Dias</button>
+  <button onclick="go('hoje',this)"><span class="ico">🕊️</span>Hoje</button>
+  <button onclick="go('evangelho',this)"><span class="ico">❤️</span>Evangelho</button>
+</nav>
+
 <script>
-const items=[
-["Preguiça","Rm 12:11","Não sejais negligentes no zelo; sede fervorosos no espírito."],
-["Amizades más","1Co 15:33","As más companhias corrompem os bons costumes."],
-["Músicas mundanas","Fp 4:8","Pense em tudo o que é puro, amável e de boa fama."],
-["Desejos carnais","Gl 5:16","Andai no Espírito e não satisfareis os desejos da carne."],
-["Fofoca","Ef 4:29","Nenhuma palavra torpe saia da vossa boca."],
-["Timidez","2Tm 1:7","Deus não nos deu espírito de covardia, mas de poder."],
-["Julgar","Mt 7:1","Não julgueis, para que não sejais julgados."],
-["Orgulho","Tg 4:6","Deus resiste aos soberbos e dá graça aos humildes."],
-["Xingamentos","Cl 3:8","Abandonai a ira, a maledicência e as palavras torpes."],
-["Amar os bens materiais","Mt 6:21","Onde estiver o vosso tesouro, aí estará o vosso coração."],
-["Buscar aprovação","Gl 1:10","Procuro agradar a homens? Não seria servo de Cristo."],
-["Reconhecer que errou","Pv 28:13","Quem confessa e deixa seus pecados alcançará misericórdia."],
-["Mentiras","Ef 4:25","Deixai a mentira e falai a verdade."],
-["Não liberar perdão","Cl 3:13","Perdoai como o Senhor vos perdoou."],
-["Pensamentos intrusivos","2Co 10:5","Levamos cativo todo pensamento à obediência de Cristo."],
-["Filmes, séries e livros que não convêm","Sl 101:3","Não porei coisa má diante dos meus olhos."],
-["Desrespeitar familiares","Ef 6:2","Honra teu pai e tua mãe."],
-["Idolatria","1Jo 5:21","Filhinhos, guardai-vos dos ídolos."],
-["Lugares que não convêm aos meus princípios","Sl 1:1","Bem-aventurado o que não anda no conselho dos ímpios."]
+const APP_URL='https://nexus-media-ia.github.io/renuncias/';
+
+function go(id,btn){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+/* === 1. RENÚNCIAS === */
+const baseItems=[
+  ["Preguiça","Rm 12:11","Não sejais negligentes no zelo; sede fervorosos no espírito."],
+  ["Amizades más","1Co 15:33","As más companhias corrompem os bons costumes."],
+  ["Músicas mundanas","Fp 4:8","Pense em tudo o que é puro, amável e de boa fama."],
+  ["Desejos carnais","Gl 5:16","Andai no Espírito e não satisfareis os desejos da carne."],
+  ["Fofoca","Ef 4:29","Nenhuma palavra torpe saia da vossa boca."],
+  ["Timidez","2Tm 1:7","Deus não nos deu espírito de covardia, mas de poder."],
+  ["Julgar","Mt 7:1","Não julgueis, para que não sejais julgados."],
+  ["Orgulho","Tg 4:6","Deus resiste aos soberbos e dá graça aos humildes."],
+  ["Xingamentos","Cl 3:8","Abandonai a ira, a maledicência e as palavras torpes."],
+  ["Amar os bens materiais","Mt 6:21","Onde estiver o vosso tesouro, aí estará o vosso coração."],
+  ["Buscar aprovação","Gl 1:10","Procuro agradar a homens? Não seria servo de Cristo."],
+  ["Reconhecer que errou","Pv 28:13","Quem confessa e deixa seus pecados alcançará misericórdia."],
+  ["Mentiras","Ef 4:25","Deixai a mentira e falai a verdade."],
+  ["Não liberar perdão","Cl 3:13","Perdoai como o Senhor vos perdoou."],
+  ["Pensamentos intrusivos","2Co 10:5","Levamos cativo todo pensamento à obediência de Cristo."],
+  ["Filmes, séries e livros que não convêm","Sl 101:3","Não porei coisa má diante dos meus olhos."],
+  ["Desrespeitar familiares","Ef 6:2","Honra teu pai e tua mãe."],
+  ["Idolatria","1Jo 5:21","Filhinhos, guardai-vos dos ídolos."],
+  ["Lugares que não convêm aos meus princípios","Sl 1:1","Bem-aventurado o que não anda no conselho dos ímpios."]
 ];
-const l=document.getElementById('l');
-let s=JSON.parse(localStorage.getItem('ren2')||'[]');
-items.forEach((t,i)=>{const e=document.createElement('li');
-e.innerHTML=`<input type="checkbox"><div><b>${t[0]}</b><small>${t[1]}</small><em>${t[2]}</em></div>`;
-const c=e.querySelector('input');c.checked=!!s[i];
-c.onchange=()=>{s[i]=c.checked;localStorage.setItem('ren2',JSON.stringify(s));u()};
-e._c=c;l.appendChild(e)});
-function u(){let n=0;[...l.children].forEach(e=>{e.classList.toggle('done',e._c.checked);if(e._c.checked)n++});
-p.style.width=n/items.length*100+'%';cnt.textContent=n+' de '+items.length+' renunciados'}
-function reset(){if(confirm('Limpar tudo?')){s=[];localStorage.removeItem('ren2');[...l.children].forEach(e=>e._c.checked=false);u()}}
-u();
+
+let sBase=JSON.parse(localStorage.getItem('ren2')||'[]');
+let customItems=JSON.parse(localStorage.getItem('ren_custom')||'[]');
+
+function renderList(){
+  const ul=document.getElementById('l');
+  ul.innerHTML='';
+  const all=[
+    ...baseItems.map((t,i)=>({t,custom:false,idx:i,checked:!!sBase[i]})),
+    ...customItems.map((t,i)=>({t:[t.title,t.ref||'Propósito pessoal',t.note||''],custom:true,idx:i,checked:!!t.done}))
+  ];
+  let done=0;
+  all.forEach(row=>{
+    if(row.checked)done++;
+    const li=document.createElement('li');
+    li.className='item'+(row.checked?' done':'');
+    li.innerHTML=`<input type="checkbox"><div class="item-body"><b></b><small></small><em></em></div>`;
+    li.querySelector('b').textContent=row.t[0];
+    li.querySelector('small').textContent=row.t[1];
+    li.querySelector('em').textContent=row.t[2];
+    const cb=li.querySelector('input');
+    cb.checked=row.checked;
+    cb.onchange=()=>{
+      if(row.custom){
+        customItems[row.idx].done=cb.checked;
+        localStorage.setItem('ren_custom',JSON.stringify(customItems));
+      }else{
+        sBase[row.idx]=cb.checked;
+        localStorage.setItem('ren2',JSON.stringify(sBase));
+      }
+      renderList();
+    };
+    if(row.custom){
+      const del=document.createElement('button');
+      del.className='del-btn';
+      del.title='Remover';
+      del.textContent='×';
+      del.onclick=()=>{
+        customItems.splice(row.idx,1);
+        localStorage.setItem('ren_custom',JSON.stringify(customItems));
+        renderList();
+      };
+      li.appendChild(del);
+    }
+    ul.appendChild(li);
+  });
+  const total=all.length;
+  document.getElementById('p').style.width=(total?done/total*100:0)+'%';
+  document.getElementById('cnt').textContent=done+' de '+total+' renunciados';
+}
+
+function addCustom(){
+  const title=document.getElementById('new-title').value.trim();
+  const ref=document.getElementById('new-ref').value.trim();
+  const note=document.getElementById('new-note').value.trim();
+  if(!title)return alert('Escreva o nome da renúncia.');
+  customItems.push({title,ref,note,done:false});
+  localStorage.setItem('ren_custom',JSON.stringify(customItems));
+  document.getElementById('new-title').value='';
+  document.getElementById('new-ref').value='';
+  document.getElementById('new-note').value='';
+  renderList();
+}
+
+function resetList(){
+  if(!confirm('Limpar todas as marcações?'))return;
+  sBase=[];
+  localStorage.removeItem('ren2');
+  customItems=customItems.map(c=>({...c,done:false}));
+  localStorage.setItem('ren_custom',JSON.stringify(customItems));
+  renderList();
+}
+
+const notesEl=document.getElementById('personal-notes');
+notesEl.value=localStorage.getItem('ren_notes')||'';
+notesEl.oninput=()=>{
+  localStorage.setItem('ren_notes',notesEl.value);
+  document.getElementById('note-status').textContent='Salvo agora';
+};
+
+/* === 2. PERGUNTAS BÍBLICAS === */
+const qaData=[
+  {cat:'Renúncia',q:'Por que preciso renunciar a coisas que parecem "normais"?',a:'Nem tudo o que é permitido ou comum no mundo edifica a nossa fé. A renúncia não é perder a alegria, mas trocar prazeres passageiros por uma intimidade real com Deus.',ref:'1 Coríntios 6:12 e Mateus 16:24'},
+  {cat:'Pecado & Perdão',q:'E se eu cair de novo no mesmo pecado?',a:'Não se esconda de Deus! A tristeza segundo Deus leva ao arrependimento e restauração, enquanto a culpa do inimigo faz você desistir. Confesse com sinceridade, peça força ao Espírito Santo e recomece hoje.',ref:'1 João 1:9 e Provérbios 24:16'},
+  {cat:'Pecado & Perdão',q:'Como liberar perdão para alguém que me feriu muito?',a:'Perdoar não é fingir que não doeu nem concordar com o erro, mas entregar o direito de vingança nas mãos de Deus. Quando você perdoa, quem fica livre da prisão da mágoa é você.',ref:'Colossenses 3:13 e Efésios 4:31-32'},
+  {cat:'Mídia & Mente',q:'Por que evitar certas músicas, filmes e séries?',a:'O que entra pelos olhos e ouvidos alimenta o coração e molda os nossos desejos. A Bíblia nos ensina a guardar o coração e encher a mente com o que é puro e verdadeiro.',ref:'Provérbios 4:23, Salmos 101:3 e Filipenses 4:8'},
+  {cat:'Mídia & Mente',q:'Como vencer pensamentos intrusivos ou impuros?',a:'Você não é culpado por um pensamento passar pela cabeça, mas decide se vai alimentá-lo. Rejeite imediatamente em oração e substitua pela Palavra de Deus.',ref:'2 Coríntios 10:5 e Tiago 4:7'},
+  {cat:'Relacionamentos',q:'Preciso me afastar de amigos que não são cristãos?',a:'Devemos amar e respeitar a todos para que vejam Jesus em nós, mas quem anda conosco bem de perto influencia nossas escolhas. Se uma amizade te puxa para o pecado, coloque limites saudáveis.',ref:'1 Coríntios 15:33 e Provérbios 13:20'},
+  {cat:'Relacionamentos',q:'Como lidar com familiares que me provocam ou não entendem minha fé?',a:'A Bíblia manda honrar pai e mãe e responder com mansidão. Seu melhor testemunho em casa não são discussões, mas paciência, respeito e mudança de atitude.',ref:'Efésios 6:2 e Provérbios 15:1'},
+  {cat:'Vida Cristã',q:'Como vencer a preguiça espiritual e falta de vontade de orar?',a:'Não espere sentir vontade para orar ou ler a Bíblia. Comece pequeno: 5 minutos por dia com sinceridade, em um horário fixo, pedindo a Deus fervor no espírito.',ref:'Romanos 12:11 e Mateus 26:41'},
+  {cat:'Vida Cristã',q:'Sou muito tímido para falar de Jesus. O que faço?',a:'Deus usa pessoas comuns e até tímidas. Você não precisa saber teologia inteira: comece orando pelos amigos, vivendo diferente e contando o que Jesus já fez na sua vida.',ref:'2 Timóteo 1:7 e Marcos 5:19'},
+  {cat:'Fé & Dúvidas',q:'Como saber qual é a vontade de Deus para minha vida?',a:'A vontade de Deus já está revelada em grande parte na Bíblia (santidade, amor, obediência). Quando buscamos a Deus primeiro e renovamos a mente, Ele direciona cada passo.',ref:'Romanos 12:2 e Salmos 37:5'}
+];
+
+let qaCat='Todas';
+function renderQACats(){
+  const cats=['Todas',...new Set(qaData.map(x=>x.cat))];
+  document.getElementById('qa-cats').innerHTML=cats.map(c=>
+    `<button class="pill ${c===qaCat?'active':''}" onclick="qaCat='${c}';renderQACats();renderQA()">${c}</button>`
+  ).join('');
+}
+function renderQA(){
+  const q=document.getElementById('qa-search').value.trim().toLowerCase();
+  const list=qaData.filter(x=>(qaCat==='Todas'||x.cat===qaCat)&&(!q||x.q.toLowerCase().includes(q)||x.a.toLowerCase().includes(q)||x.ref.toLowerCase().includes(q)));
+  document.getElementById('qa-list').innerHTML=list.length?list.map(x=>
+    `<details class="qa"><summary>${x.q}</summary><div class="ans">${x.a}<span class="ref">📖 ${x.ref}</span></div></details>`
+  ).join(''):'<div class="card" style="text-align:center;color:var(--muted)">Nenhuma pergunta encontrada.</div>';
+}
+
+/* === 3. DESAFIO 21 DIAS === */
+const days21=[
+  ["Dia 1: Oração antes das telas","Ore por 3 minutos antes de abrir redes sociais.","Sl 5:3"],
+  ["Dia 2: Jejum de reclamação","Passe o dia sem reclamar; substitua por gratidão.","1Ts 5:18"],
+  ["Dia 3: Faxina na playlist","Remova músicas que não edificam sua mente.","Fp 4:8"],
+  ["Dia 4: Zero fofoca","Não fale mal nem repasse comentários sobre ninguém.","Ef 4:29"],
+  ["Dia 5: Honra em casa","Faça algo útil pela sua família sem esperar elogio.","Ef 6:2"],
+  ["Dia 6: Perdão prático","Ore abençoando alguém que te magoou.","Mt 5:44"],
+  ["Dia 7: Descanso em Deus","Separe 15 min em silêncio lendo Salmos 23 e 91.","Sl 46:10"],
+  ["Dia 8: Controle das palavras","Evite qualquer xingamento ou grosseria hoje.","Cl 3:8"],
+  ["Dia 9: Guardando os olhos","Diga não a séries, vídeos ou imagens que te afastam de Deus.","Sl 101:3"],
+  ["Dia 10: Vencendo a preguiça","Cumpra uma tarefa adiada com excelência.","Cl 3:23"],
+  ["Dia 11: Humildade","Peça desculpas a alguém se errou ou foi orgulhoso.","Tg 4:6"],
+  ["Dia 12: Generosidade","Abençoe alguém com um gesto, tempo ou oferta.","At 20:35"],
+  ["Dia 13: Verdade sempre","Renuncie até às 'mentirinhas' ou exageros.","Ef 4:25"],
+  ["Dia 14: Foco em Jesus","Leia um capítulo de João e anote o que aprendeu.","Hb 12:2"],
+  ["Dia 15: Sem comparação","Agradeça a Deus por quem você é, sem inveja.","Gl 6:4"],
+  ["Dia 16: Vencendo a timidez","Mande um versículo encorajador para um amigo.","2Tm 1:7"],
+  ["Dia 17: Jejum de redes sociais","Reduza o celular pela metade hoje e ore mais.","Ef 5:16"],
+  ["Dia 18: Não julgar","Troque toda crítica mental por uma oração pela pessoa.","Mt 7:1"],
+  ["Dia 19: Pureza nos pensamentos","Leve cada pensamento ruim cativo a Cristo.","2Co 10:5"],
+  ["Dia 20: Desapego material","Separe algo bom seu para doar a quem precisa.","Mt 6:21"],
+  ["Dia 21: Testemunho","Compartilhe o que Deus tem feito na sua vida.","Rm 1:16"]
+];
+let s21=JSON.parse(localStorage.getItem('ren_21d')||'[]');
+function render21(){
+  const ul=document.getElementById('l21');
+  ul.innerHTML='';
+  let done=0;
+  days21.forEach((d,i)=>{
+    if(s21[i])done++;
+    const li=document.createElement('li');
+    li.className='item'+(s21[i]?' done':'');
+    li.innerHTML=`<input type="checkbox"><div class="item-body"><b>${d[0]}</b><small>${d[2]}</small><em>${d[1]}</em></div>`;
+    const cb=li.querySelector('input');
+    cb.checked=!!s21[i];
+    cb.onchange=()=>{s21[i]=cb.checked;localStorage.setItem('ren_21d',JSON.stringify(s21));render21()};
+    ul.appendChild(li);
+  });
+  document.getElementById('p21').style.width=(done/21*100)+'%';
+  document.getElementById('cnt21').textContent=done+' de 21 dias concluídos';
+}
+
+/* === 4. HOJE (VERSÍCULO + ORAÇÃO) === */
+const verses=[
+  ["Se alguém quer vir após mim, negue-se a si mesmo, tome cada dia a sua cruz e siga-me.","Lucas 9:23"],
+  ["Tudo posso naquele que me fortalece.","Filipenses 4:13"],
+  ["Cria em mim, ó Deus, um coração puro e renova em mim um espírito reto.","Salmos 51:10"],
+  ["Lâmpada para os meus pés é tua palavra, e luz para o meu caminho.","Salmos 119:105"],
+  ["Não vos conformeis com este mundo, mas transformai-vos pela renovação da vossa mente.","Romanos 12:2"],
+  ["O Senhor é a minha força e o meu escudo; nele o meu coração confia.","Salmos 28:7"],
+  ["Sede fortes e corajosos; não temais, porque o Senhor vosso Deus vai convosco.","Deuteronômio 31:6"],
+  ["Bem-aventurados os limpos de coração, porque eles verão a Deus.","Mateus 5:8"],
+  ["Lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.","1 Pedro 5:7"],
+  ["Portanto, se alguém está em Cristo, nova criação é; as coisas antigas já passaram.","2 Coríntios 5:17"]
+];
+const dayIdx=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/86400000);
+let vIdx=dayIdx%verses.length;
+function renderVerse(){
+  document.getElementById('v-text').textContent='"'+verses[vIdx][0]+'"';
+  document.getElementById('v-ref').textContent=verses[vIdx][1];
+}
+function nextVerse(){vIdx=(vIdx+1)%verses.length;renderVerse()}
+
+const prayers=[
+  {name:'Força',title:'Oração por força para renunciar',body:'Senhor Jesus, Tu conheces as minhas fraquezas e tudo o que tenta me afastar de Ti.\nHoje eu escolho renunciar ao que não Te agrada.\nDá-me domínio próprio, coragem para dizer "não" ao pecado e alegria na Tua presença.\nEnche-me com o Teu Espírito Santo. Amém.'},
+  {name:'Recomeço',title:'Oração de arrependimento e perdão',body:'Pai, eu confesso que falhei e não quero esconder nada de Ti.\nObrigado porque a Tua misericórdia se renova hoje.\nLava o meu coração, tira toda culpa e me levanta de novo para caminhar em santidade.\nEu confio no Teu amor. Amém.'},
+  {name:'Sabedoria',title:'Oração por direção e discernimento',body:'Senhor, ensina-me a escolher bem as minhas amizades, palavras, lugares e o que consumo.\nAbre os meus olhos para o que é puro e verdadeiro.\nQue a minha vida reflita a Tua luz onde quer que eu vá. Amém.'}
+];
+let pIdx=0;
+function renderPrayers(){
+  document.getElementById('prayer-tabs').innerHTML=prayers.map((p,i)=>
+    `<button class="pill ${i===pIdx?'active':''}" onclick="pIdx=${i};renderPrayers()">${p.name}</button>`
+  ).join('');
+  document.getElementById('prayer-title').textContent=prayers[pIdx].title;
+  document.getElementById('prayer-body').textContent=prayers[pIdx].body;
+}
+
+function shareText(txt){
+  if(navigator.share){
+    navigator.share({title:'Minhas Renúncias',text:txt,url:APP_URL}).catch(()=>{});
+  }else{
+    window.open('https://wa.me/?text='+encodeURIComponent(txt+' '+APP_URL),'_blank');
+  }
+}
+function shareVerse(){
+  shareText(`✝️ Versículo de hoje:\n"${verses[vIdx][0]}" — ${verses[vIdx][1]}\n\nVeja o app Minhas Renúncias:`);
+}
+function shareApp(){
+  shareText('✝️ Conheça o app Minhas Renúncias — lista de renúncias, perguntas bíblicas, desafio de 21 dias e versículo diário:');
+}
+function shareGospel(){
+  shareText('❤️ "Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito..." (Jo 3:16). Leia essa mensagem de fé e esperança:');
+}
+
+/* INIT */
+renderList();
+renderQACats();
+renderQA();
+render21();
+renderVerse();
+renderPrayers();
+
+/* PWA */
 if('serviceWorker'in navigator){navigator.serviceWorker.register('./sw.js')}
 let dp;const ib=document.getElementById('install-btn'),it=document.getElementById('ios-tip');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;ib.style.display='block'});

@@ -1,4 +1,4 @@
-const CACHE = 'renuncias-v1';
+const CACHE = 'renuncias-v2';
 const ASSETS = [
   './',
   './index.html',
