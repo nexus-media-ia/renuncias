@@ -507,7 +507,7 @@ renderVerse();
 renderPrayers();
 
 /* PWA */
-if('serviceWorker'in navigator){navigator.serviceWorker.register('./sw.js')}
+if('serviceWorker'in navigator){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r.update());let rel=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!rel){rel=true;location.reload()}})}
 let dp;const ib=document.getElementById('install-btn'),it=document.getElementById('ios-tip');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;ib.style.display='block'});
 ib.onclick=async()=>{if(!dp)return;dp.prompt();const{outcome}=await dp.userChoice;if(outcome==='accepted')ib.style.display='none';dp=null};
